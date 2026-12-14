@@ -1,0 +1,26 @@
+{
+    "name": [
+        "VLight"
+    ],
+    "override": true,
+    "path": [
+        "app",
+        "public",
+        "resource",
+        "src",
+        "vendor"
+    ],
+    "ignore":[
+        "public/source"
+    ],
+    "root": [
+        ".env",
+        "cacert.pem",
+        "composer.json",
+        "composer.lock",
+        "vli"
+    ],
+    "stub": [
+        "vli"
+    ]
+}

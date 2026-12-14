@@ -1,0 +1,35 @@
+#!/usr/bin/env php
+<?php
+
+/*
+ * VLight - A lightweight PHP framework for web and CLI applications.
+ * 
+ * Entry CLI: vli - VLight command line interface bootstrapper
+ * 
+ * @author Datahihi1
+*/
+
+if (version_compare(PHP_VERSION, '8.0.0', '<')) {
+	die("\033[31mVLight requires PHP 8.0 or higher. You are running PHP " . PHP_VERSION . ".\n" . "\033[0m");
+}
+
+define('ROOT_DIR', __DIR__ . '/');
+// define('INDEX_DIR', __DIR__ . '/public/');
+
+if (php_sapi_name() !== 'cli') {
+	die("This script can only be run from the command line.");
+}
+if (!file_exists(ROOT_DIR . 'vendor/autoload.php')) {
+	die("\033[31mAutoloader not found. Please run 'composer install' in the project root.\n"."\033[0m");
+}
+
+require_once ROOT_DIR . 'vendor/autoload.php';
+
+use VLight\Application\App;
+use VLight\Reports\Report;
+
+Report::setup(true, ROOT_DIR . 'temp/logs/cli.log', Report::cli());
+
+$app = new App();
+$app->setUpVliRoutes(ROOT_DIR . "app/Router/command/command.php")
+	->bootVli($argv);

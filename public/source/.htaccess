@@ -1,0 +1,14 @@
+# Uploaded files are served from this directory. Nothing in here may ever be
+# executed, whatever extension it ended up with.
+
+# Apache 2.4: refuse to serve anything that a handler might execute.
+<FilesMatch "\.(?i:php|phar|phtml|php[0-9]|phps|pl|py|cgi|sh|shtml)$">
+    Require all denied
+</FilesMatch>
+
+# Strip any interpreter mapping that a parent config may have set for this dir.
+RemoveHandler .php .phar .phtml .php3 .php4 .php5 .php7 .php8 .phps
+RemoveType .php .phar .phtml .php3 .php4 .php5 .php7 .php8 .phps
+
+# No directory listing of uploaded content.
+Options -Indexes -ExecCGI

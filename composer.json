@@ -1,0 +1,51 @@
+{
+    "name": "vlight/vlight",
+    "description": "A PHP framework run with PHP 8.0+ with simple, elegant syntax.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0",
+        "psr/log": "^3",
+        "datahihi1/tiny-env": ">=1.2.0"
+    },
+    "require-dev": {
+        "rector/rector": "*",
+        "phpstan/phpstan": "*",
+        "phpunit/phpunit": "*"
+    },
+    "suggest": {
+        "ext-session": "To using session storage in VLight\\Application\\Session.",
+        "ext-ftp": "Required only when using the FTP storage driver in VLight\\Application\\File.",
+        "ext-sockets": "Required when using WebSocket server in VLight\\Application\\WebSocket.",
+        "ext-openssl": "VLight\\Application\\Mail requires the OpenSSL extension for secure email sending. ",
+        "ext-curl": "Required when using VLight\\Application\\AI.",
+        "ext-mysql": "Required when using MySQL database driver in VLight\\Database.",
+        "ext-pgsql": "Required when using PostgreSQL database driver in VLight\\Database.",
+        "ext-sqlite3": "Required when using SQLite database driver in VLight\\Database."
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "VLight\\": "src/"
+        },
+        "files": [
+            "src/Helper/cli.php",
+            "src/Helper/functions.php",
+            "src/Helper/source.php",
+            "src/Helper/TokenGenerator.php",
+            "src/Helper/default_pages.php"
+        ]
+    },
+    "scripts": {
+        "CopyEnv": "@php -r \"if (is_file('.env.test') && !file_exists('.env')) { if (!copy('.env.test', '.env')) { exit(1); } }\"",
+        "post-install-cmd": [
+            "@CopyEnv"
+        ],
+        "post-update-cmd": [
+            "@CopyEnv"
+        ],
+        "post-create-project-cmd": [
+            "@CopyEnv"
+        ]
+    }
+}

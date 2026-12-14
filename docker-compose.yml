@@ -1,0 +1,29 @@
+services:
+  vlight-app:
+    environment:
+      - DOCKER_RUNNING=true
+    build: .
+    container_name: vlight_backend
+    restart: always
+    volumes:
+      - .:/var/www/html
+    networks:
+      - vlight_network
+
+  vlight-nginx:
+    image: nginx:alpine
+    container_name: vlight_web
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker-nginx-config.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - vlight-app
+    networks:
+      - vlight_network
+
+networks:
+  vlight_network:
+    driver: bridge
