@@ -7,7 +7,10 @@ use VLight\AI\Exceptions\BadResponseException;
 use VLight\Command\Helper\ConsoleInput;
 use VLight\Reports\AIAdvisor;
 
+use function array_slice;
 use function count;
+use function defined;
+use function strlen;
 
 /**
  * `php vli report:ai` – ask the AI provider how to fix an error from the VLight Report logs.
@@ -78,7 +81,8 @@ class ReportAI
                     $error['file'],
                     $error['line'],
                     $error['trace'],
-                    function (string $text): void {
+                    /** @return null */
+                    function (string $text) {
                         echo $text;
                     },
                     false,

@@ -1,5 +1,5 @@
 {
-    "name": "vlight/vlight",
+    "name": "vlight/app",
     "description": "A PHP framework run with PHP 8.0+ with simple, elegant syntax.",
     "type": "project",
     "license": "MIT",
@@ -18,7 +18,7 @@
         "ext-ftp": "Required only when using the FTP storage driver in VLight\\Application\\File.",
         "ext-sockets": "Required when using WebSocket server in VLight\\Application\\WebSocket.",
         "ext-openssl": "VLight\\Application\\Mail requires the OpenSSL extension for secure email sending. ",
-        "ext-curl": "Required when using VLight\\Application\\AI.",
+        "ext-curl": "Required when using VLight\\Utils\\AI.",
         "ext-mysql": "Required when using MySQL database driver in VLight\\Database.",
         "ext-pgsql": "Required when using PostgreSQL database driver in VLight\\Database.",
         "ext-sqlite3": "Required when using SQLite database driver in VLight\\Database."

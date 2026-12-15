@@ -1,6 +1,6 @@
 <?php
 
-namespace VLight\Application;
+namespace VLight\Utils;
 
 use VLight\AI\Contracts\ProviderInterface;
 use VLight\AI\Exceptions\AIException;

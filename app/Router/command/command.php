@@ -72,7 +72,7 @@ $aiAsk = function (array $argv, ?string $provider = null) {
         ?: 'Hello! Can you provide a brief summary of the latest advancements in AI research?';
 
     try {
-        $response = VLight\Application\AI::make($provider)->stream($prompt, function (string $text) {
+        $response = VLight\Utils\AI::make($provider)->stream($prompt, function (string $text) {
             echo $text;
         });
         echo "\n";

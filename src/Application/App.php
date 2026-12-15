@@ -28,7 +28,7 @@ class App
      * Version of VLight Framework.
      * @var string
      */
-    public const VERSION = '0.26.12-day13';
+    public const VERSION = '0.26.12-day15';
     /**
      * Alias for version constant
      */
@@ -362,43 +362,6 @@ class App
     }
 
     /**
-     * Validate application health
-     */
-    private function healthCheck(): array
-    {
-        $health = [
-            'status' => 'healthy',
-            'environment' => self::$environment,
-            'debug' => self::$debug,
-            'version' => self::version,
-            'timestamp' => date('Y-m-d H:i:s'),
-            'checks' => []
-        ];
-
-        $requiredDirs = [
-            'logs' => ROOT_DIR . 'temp/logs/',
-            'vendor' => ROOT_DIR . 'vendor/',
-            'app' => ROOT_DIR . 'app/'
-        ];
-
-        foreach ($requiredDirs as $name => $path) {
-            $health['checks'][$name] = [
-                'status' => is_dir($path) && is_readable($path) ? 'ok' : 'error',
-                'path' => $path
-            ];
-        }
-
-        foreach ($health['checks'] as $check) {
-            if ($check['status'] === 'error') {
-                $health['status'] = 'unhealthy';
-                break;
-            }
-        }
-
-        return $health;
-    }
-
-    /**
      * Load environment variables from .env file
      *
      * @return void
@@ -605,10 +568,6 @@ class App
 
         // Validate required environment variables for services
         $this->validateServiceConfig();
-        $healthStatus = $this->healthCheck();
-        if ($healthStatus['status'] === 'unhealthy') {
-            throw new Exception('Application health check failed.');
-        }
 
         if (extension_loaded('session')) {
             // Validate session configuration
@@ -657,11 +616,6 @@ class App
 
         // Validate required environment variables for services
         $this->validateServiceConfig();
-
-        $healthStatus = $this->healthCheck();
-        if ($healthStatus['status'] === 'unhealthy') {
-            throw new Exception('Application health check failed.');
-        }
 
         // Kernel
         $cli = new Command();

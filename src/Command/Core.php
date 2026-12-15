@@ -271,11 +271,10 @@ class Core
             echo "  " . cli_green("help, -h") . "             Show this help message\n";
             echo "  " . cli_green("help:add") . "             Detailed help for add / add:<type>\n";
             echo "  " . cli_green("version, -v") . "          Show application version\n";
-            if (!App::isRunningFromPhar()) {
                 echo "  " . cli_green("server, -s") . "           Start the development server\n";
-            }
             echo "  " . cli_green("list") . "                 List all available commands\n";
             echo "  " . cli_green("test") . "                 Run unit tests\n";
+            echo "  " . cli_green("report:ai") . "            Show AI-generated recommendations in logs\n";
             echo "\n";
             echo "Add commands - create a new components:\n";
             echo "  " . cli_green("add <type>") . "           Create a new component[controller, model, view, middleware, command, mail]\n";
@@ -286,6 +285,12 @@ class Core
             echo "  " . cli_green("add:command") . "          Create a new command\n";
             echo "  " . cli_green("add:mail") . "             Create a new mail class\n";
             echo "  For details on each command, use ". cli_green("php vli help:add") . "\n";
+            echo "\n";
+            echo "Phar commands - create or manage PHAR archives:\n";
+            echo "  " . cli_green("phar:build") . "           Create a new PHAR archive\n";
+            echo "  " . cli_green("phar:extract") . "         Extract a PHAR archive\n";
+            echo "  " . cli_green("phar:view") . "            View the contents of a PHAR archive\n";
+            echo "  For details on each command, use ". cli_green("php vli phar") . "\n";
             echo "\n";
         };
     }

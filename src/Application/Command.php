@@ -81,7 +81,8 @@ class Command
         return null;
     }
 
-    public function hasCommand(string $name): bool{
+    public function hasCommand(string $name): bool
+    {
         return isset($this->commands[$name]);
     }
 
@@ -98,11 +99,9 @@ class Command
                 $defaultCommand = function_exists('env') ? env('DLI_DEFAULT_COMMAND') : null;
             }
 
-            if (is_string($defaultCommand) && trim($defaultCommand) !== '') {
-                $cmd = trim($defaultCommand);
-            } else {
-                $cmd = 'help';
-            }
+            (is_string($defaultCommand) && trim($defaultCommand) !== '')
+                ? $cmd = trim($defaultCommand)
+                : $cmd = 'help';
         }
 
         if (!isset($this->commands[$cmd])) {

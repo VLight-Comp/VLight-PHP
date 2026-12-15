@@ -29,5 +29,9 @@ class Register
         $cli->register('add:mail', Add::mail())->info('Create a new mail class');
         $cli->register('test', Test::handle())->info('Run test suite (phpunit)');
         $cli->register('report:ai', ReportAI::handle())->info('Ask the AI how to fix an error from the logs');
+        $cli->register('phar', PharTool::handle())->info('PHAR tools: build, view, extract (php vli phar for help)');
+        $cli->register('phar:build', PharTool::buildCommand(), true)->info('Build a PHAR (config-build.json or options)');
+        $cli->register('phar:view', PharTool::viewCommand())->info('Show info, files, stub or one file of a PHAR');
+        $cli->register('phar:extract', PharTool::extractCommand())->info('Extract a PHAR');
     }
 }

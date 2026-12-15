@@ -3,7 +3,7 @@
 namespace VLight\Reports;
 
 use Throwable;
-use VLight\Application\AI;
+use VLight\Utils\AI;
 use VLight\Application\App;
 
 use function array_slice;

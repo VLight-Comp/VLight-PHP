@@ -6,7 +6,7 @@ use PHPUnit\Framework\TestCase;
 use VLight\AI\Contracts\ProviderInterface;
 use VLight\AI\Exceptions\AIException;
 use VLight\AI\Response;
-use VLight\Application\AI;
+use VLight\Utils\AI;
 
 /**
  * Facade behaviour with a fake provider: no network calls.

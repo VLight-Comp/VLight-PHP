@@ -360,7 +360,7 @@ Pick a provider with `AI_PROVIDER` in `.env` (`claude`, `openai` or `gemini`) an
 // app/Service/PostSummarizer.php
 namespace App\Service;
 
-use VLight\Application\AI;
+use VLight\Utils\AI;
 
 class PostSummarizer
 {
