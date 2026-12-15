@@ -14,8 +14,7 @@
         "public/source"
     ],
     "root": [
-        ".env",
-        "cacert.pem",
+        "cacert.inc.pem",
         "composer.json",
         "composer.lock",
         "vli"

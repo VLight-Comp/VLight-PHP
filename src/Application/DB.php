@@ -22,7 +22,6 @@ use function is_object;
  * - 'builder': forwards to Query Builder with fluent methods
  * - 'mapper': forwards to Mapper with CRUD helpers
  *
- * @method \VLight\Database\Interfaces\BuilderInterface table(string $table) Set the table for the query.
  * @method \VLight\Database\Interfaces\BuilderInterface select($columns = ['*']) Select columns for the query.
  * @method \VLight\Database\Interfaces\BuilderInterface where($column, $value = null, $operator = null) Add a where condition to the query.
  * @method \VLight\Database\Interfaces\BuilderInterface insert(array $data) Insert data into the table.
@@ -46,8 +45,8 @@ use function is_object;
  * @method \VLight\Database\Interfaces\MapperInterface executeUpdate(array $data) Execute an update operation.
  * @method \VLight\Database\Interfaces\MapperInterface executeDelete() Execute a delete operation.
  * 
- * @method mapper() Switch to Mapper design
- * @method builder() Switch to Builder design
+ * @method static self table(string $table) New instance for this table (also callable on an instance).
+ * @method static self builder() Builder design (also callable on an instance).
  */
 final class DB extends DatabaseManager
 {
@@ -98,8 +97,12 @@ final class DB extends DatabaseManager
 
     /**
      * Set the table for the query.
+     *
+     * Also reachable as table(): `DB::table('posts')` and `$db->table('posts')`
+     * both land here through __callStatic / __call (PHP can't declare one
+     * method as both static and non-static).
      */
-    public function table(string $table): self
+    public function setTable(string $table): self
     {
         $this->table = $table;
         $selectable = property_exists($this, 'selectable') ? $this->selectable : null;
@@ -118,8 +121,9 @@ final class DB extends DatabaseManager
 
     /**
      * Switch current DB instance to builder design.
+     * Also reachable as builder(): `DB::builder()` and `$db->builder()`.
      */
-    public function builder(): self
+    public function useBuilder(): self
     {
         return $this->switchDesign('builder');
     }
@@ -132,6 +136,14 @@ final class DB extends DatabaseManager
      */
     public function __call($method, $args)
     {
+        if ($method === 'table') {
+            return $this->setTable((string) ($args[0] ?? ''));
+        }
+
+        if ($method === 'builder') {
+            return $this->useBuilder();
+        }
+
         if (!is_object($this->mapper) || !method_exists($this->mapper, $method)) {
             $design = (string) env('DB_DESIGN');
             throw CallWrongMethodOnDbDesign::fromMethod((string) $method, $design);
@@ -150,7 +162,7 @@ final class DB extends DatabaseManager
     {
         if ($method === 'table') {
             $instance = new static();
-            return $instance->table((string) ($args[0] ?? ''));
+            return $instance->setTable((string) ($args[0] ?? ''));
         }
 
         if ($method === 'mapper') {

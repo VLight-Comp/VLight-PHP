@@ -413,22 +413,34 @@ if (!function_exists('view')) {
 
 /**
  * Set CORS headers for API responses.
+ *
+ * Origins come from CORS_ALLOWED_ORIGINS (comma-separated, e.g.
+ * "https://app.example.com,https://admin.example.com"):
+ * - a listed origin is echoed back, with credentials (cookies) allowed;
+ * - "*" allows every origin, but without credentials;
+ * - anything else (or an empty list) gets no CORS headers, so browsers block it.
  */
 function setApiCorsHeaders(): void
 {
-    if (isset($_SERVER['HTTP_ORIGIN'])) {
-        header('Access-Control-Allow-Origin: ' . $_SERVER['HTTP_ORIGIN']);
-        header('Vary: Origin');
-    } else {
-        header('Access-Control-Allow-Origin: *');
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? null;
+
+    if ($origin !== null) {
+        $allowed = array_filter(array_map('trim', explode(',', (string) env('CORS_ALLOWED_ORIGINS', ''))));
+        header('Vary: Origin', false);
+
+        $match = in_array(rtrim($origin, '/'), array_map(fn ($o) => rtrim($o, '/'), $allowed), true);
+        if ($match || in_array('*', $allowed, true)) {
+            header('Access-Control-Allow-Origin: ' . ($match ? $origin : '*'));
+            if ($match) {
+                header('Access-Control-Allow-Credentials: true');
+            }
+            header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
+            header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+            header('Access-Control-Max-Age: 86400');
+        }
     }
 
-    header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
-    header('Access-Control-Allow-Credentials: true');
-    header('Access-Control-Max-Age: 86400');
-
-    if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
         http_response_code(204);
         exit;
     }

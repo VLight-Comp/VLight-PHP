@@ -169,7 +169,10 @@ class App
         header('X-Content-Type-Options: nosniff');
         header('X-Frame-Options: DENY');
         header('Referrer-Policy: strict-origin-when-cross-origin');
-        header('Strict-Transport-Security: max-age=31536000; includeSubDomains; preload');
+        if (self::isHttps()) {
+            // HSTS is ignored over plain HTTP and would lock a dev domain to HTTPS
+            header('Strict-Transport-Security: max-age=31536000; includeSubDomains; preload');
+        }
         header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 
         if (self::isProduction()) {
@@ -178,8 +181,21 @@ class App
 
         header('Server: Express'); 
         header('X-Powered-By: Express');
-        header_remove('Set-Cookie');
         ini_set('expose_php', '0');
+    }
+
+    /**
+     * Whether the current request came in over HTTPS (directly or via a proxy).
+     */
+    private static function isHttps(): bool
+    {
+        if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
+            return true;
+        }
+        if ((string) ($_SERVER['SERVER_PORT'] ?? '') === '443') {
+            return true;
+        }
+        return strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
     }
 
     /**
@@ -269,7 +285,9 @@ class App
             ini_set('session.cookie_same_site', 'Strict');
         }
 
-        ini_set('session.use_cookies', '0');
+        // Keep the session id in a cookie only (never in URLs)
+        ini_set('session.use_cookies', '1');
+        ini_set('session.use_only_cookies', '1');
         ini_set('session.use_trans_sid', '0');
 
         $sessionPath = ini_get('session.save_path');
@@ -581,7 +599,7 @@ class App
         setApiCorsHeaders();
 
         // Set security headers
-        if (env('APP_HEADERS_SECURITY', 'true') === 'true') {
+        if (filter_var(env('APP_HEADERS_SECURITY', true), FILTER_VALIDATE_BOOLEAN)) {
             $this->setSecurityHeaders();
         }
 

@@ -8,6 +8,7 @@ use VLight\Database\Adapter\PdoMysqlAdapter;
 use VLight\Database\Adapter\PdoSqliteAdapter;
 use VLight\Database\DatabaseManager;
 use VLight\Database\Exception\CallWrongMethodOnDbDesign;
+use VLight\Database\Interfaces\BuilderInterface;
 
 /**
  * #### Model database proxy
@@ -134,6 +135,55 @@ class Model extends DatabaseManager
         }
 
         return call_user_func_array([$instance->mapper, $method], $args);
+    }
+
+    /**
+     * Refuse a write while the model is frozen (Freeze trait). Trait methods
+     * call this, since they don't go through __call().
+     */
+    protected function guardWrite(string $method): void
+    {
+        if (method_exists($this, 'isFrozen') && $this->isFrozen()) {
+            $this->guardFrozen($method);
+        }
+    }
+
+    /**
+     * Builder or mapper for this model; throws when the model has no table.
+     * @return object
+     */
+    protected function store()
+    {
+        if (!is_object($this->mapper)) {
+            throw new \RuntimeException(static::class . ' has no $table set.');
+        }
+        return $this->mapper;
+    }
+
+    /**
+     * Insert a row through the builder or mapper and return its new ID.
+     */
+    protected function insertRow(array $data)
+    {
+        $this->guardWrite('insert');
+        $store = $this->store();
+        if ($store instanceof BuilderInterface) {
+            return $store->insert($data)->execute();
+        }
+        return $store->create($data);
+    }
+
+    /**
+     * Update the row with this ID through the builder or mapper.
+     */
+    protected function updateRow($id, array $data)
+    {
+        $this->guardWrite('update');
+        $store = $this->store();
+        if ($store instanceof BuilderInterface) {
+            return $store->where('id', $id)->update($data)->execute();
+        }
+        return $store->update($id, $data);
     }
 
     /**

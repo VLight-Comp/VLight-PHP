@@ -3,4 +3,5 @@
 vendor/
 node_modules/
 .env
-*.phar
+*.phar.venv-docs
+site

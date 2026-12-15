@@ -387,8 +387,9 @@ $valid = Hash::verify('password123', $hash);
 
 // Session & flash
 Session::set('user_id', 42);
-Session::flash('success', 'Saved!');
-echo Session::getFlash('success');   // read once, then cleared
+Session::flash('success', 'Saved!');  // available on the next request only
+// …after a redirect:
+echo Session::getFlash('success');
 
 // Logging (PSR-3)
 (new Log())->warning('Slow query', ['ms' => 820]);

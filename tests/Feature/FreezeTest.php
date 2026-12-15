@@ -73,6 +73,7 @@ class FreezeTest extends TestCase
         $post->where('id', 1)->update(['title' => 'Changed']);
     }
 
+    /** @dataProvider builderWrites (PHPUnit 9) */
     #[DataProvider('builderWrites')]
     public function testBuilderWritesThrowWhileFrozen(string $method, array $args): void
     {
@@ -92,6 +93,7 @@ class FreezeTest extends TestCase
         ];
     }
 
+    /** @dataProvider mapperWrites (PHPUnit 9) */
     #[DataProvider('mapperWrites')]
     public function testMapperWritesThrowWhileFrozen(string $method, array $args): void
     {

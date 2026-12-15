@@ -299,7 +299,9 @@ class DatabaseManager
     {
         $mapper = new $this->mapperClass($this->adapter, $table, $useSoftDelete);
 
-        if ($selectable !== null && is_object($mapper) && method_exists($mapper, 'select')) {
+        if ($selectable !== null && is_object($mapper) && method_exists($mapper, 'setDefaultColumns')) {
+            $mapper->setDefaultColumns($selectable);
+        } elseif ($selectable !== null && is_object($mapper) && method_exists($mapper, 'select')) {
             $mapper->select($selectable);
         }
 

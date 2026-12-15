@@ -19,10 +19,8 @@ $router->sign('GET /ws/chat', fn() => View::render('ws/chat'))->name('ws.chat');
 
 $router->sign('GET|POST /mail', function () {
 
+    // Credentials come from MAIL_USERNAME / MAIL_PASSWORD in .env
     $mail = new Gmail([
-        'username' => 'datahihi1100@gmail.com',
-        'password' => 'iead lols hpgi dova',
-        'from' => '',
         'fromname' => 'VLight Mailer',
     ]);
 

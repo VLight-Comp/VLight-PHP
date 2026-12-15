@@ -7,7 +7,7 @@ class SqliteMapper extends BaseMapper {
     public function find($id) {
         $cols = $this->columns;
         $colSql = (count($cols) === 1 && $cols[0] === '*') ? '*' : '"' . implode('","', $cols) . '"';
-        $sql = "SELECT {$colSql} FROM \"{$this->table}\" WHERE id = ?";
+        $sql = "SELECT {$colSql} FROM \"{$this->table}\" WHERE id = ?" . $this->liveOnly(true);
         $result = $this->adapter->query($sql, [$id]);
         return $this->adapter->fetch($result);
     }
@@ -23,7 +23,7 @@ class SqliteMapper extends BaseMapper {
     public function all() {
         $cols = $this->columns;
         $colSql = (count($cols) === 1 && $cols[0] === '*') ? '*' : '"' . implode('","', $cols) . '"';
-        $sql = "SELECT {$colSql} FROM \"{$this->table}\"";
+        $sql = "SELECT {$colSql} FROM \"{$this->table}\"" . $this->liveOnly(false);
         $result = $this->adapter->query($sql);
         return $this->adapter->fetchAll($result);
     }
@@ -31,7 +31,7 @@ class SqliteMapper extends BaseMapper {
     public function where($column, $value, $operator = "=") {
         $cols = $this->columns;
         $colSql = (count($cols) === 1 && $cols[0] === '*') ? '*' : '"' . implode('","', $cols) . '"';
-        $sql = "SELECT {$colSql} FROM \"{$this->table}\" WHERE \"{$column}\" {$operator} ?";
+        $sql = "SELECT {$colSql} FROM \"{$this->table}\" WHERE \"{$column}\" {$operator} ?" . $this->liveOnly(true);
         $result = $this->adapter->query($sql, [$value]);
         return $this->adapter->fetchAll($result);
     }
@@ -95,4 +95,4 @@ class SqliteMapper extends BaseMapper {
         $sql = "UPDATE \"{$this->table}\" SET \"deleted_at\" = NULL WHERE id = ?";
         return $this->adapter->query($sql, [$id]);
     }
-}
+}

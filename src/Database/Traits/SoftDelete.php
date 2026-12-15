@@ -59,40 +59,54 @@ trait SoftDelete
     }
 
     /**
-     * The timestamp when the object was soft deleted
+     * Soft-delete a row: set its deleted_at to now.
      *
-     * @var string|null
+     * - softDelete($id): by ID, returns the driver result / affected rows.
+     * - softDelete(): builder only, chain it: $post->where(...)->softDelete()->execute()
+     *   is the same as where(...)->delete()->execute() on a SoftDelete model.
+     *
+     * @param int|string|null $id
+     * @return mixed
      */
-    public function softDelete()
+    public function softDelete($id = null)
+    {
+        $this->guardWrite('softDelete');
+        $store = $this->store();
+
+        if ($id === null) {
+            if ($store instanceof \VLight\Database\Interfaces\BuilderInterface) {
+                return $store->softDelete();
+            }
+            throw new \InvalidArgumentException('softDelete() needs an ID with the mapper design.');
+        }
+
+        $this->checkColumns();
+        return $store->softDelete($id);
+    }
+
+    /**
+     * Restore a soft-deleted row: set its deleted_at back to NULL.
+     *
+     * @param int|string $id
+     * @return mixed
+     */
+    public function restore($id)
+    {
+        $this->guardWrite('restore');
+        $this->checkColumns();
+        return $this->store()->restore($id);
+    }
+
+    /**
+     * Whether the row with this ID is soft-deleted (false when it doesn't exist).
+     *
+     * @param int|string $id
+     */
+    public function isDeleted($id): bool
     {
         $this->checkColumns();
-        if ($this->isDeleted()) {
-            return false;
-        }
-        $this->deleted_at = date('Y-m-d H:i:s');
-        return $this->save();
-    }
-    /**
-     * Restore the object from soft deletion
-     *
-     * @return bool
-     */
-    public function restore()
-    {
-        $this->checkColumns();
-        if (!$this->isDeleted()) {
-            return false;
-        }
-        $this->deleted_at = null;
-        return $this->save();
-    }
-    /**
-     * Check if the object is soft deleted
-     *
-     * @return bool
-     */
-    public function isDeleted()
-    {
-        return $this->deleted_at !== null;
+        $result = $this->adapter->query("SELECT deleted_at FROM {$this->table} WHERE id = ?", [$id]);
+        $row = $this->adapter->fetch($result);
+        return is_array($row) && ($row['deleted_at'] ?? null) !== null;
     }
 }

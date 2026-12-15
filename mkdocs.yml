@@ -1,0 +1,75 @@
+site_name: VLight Documentation
+site_description: Usage guide for the VLight PHP framework
+repo_url: https://github.com/datahihi1/VLight
+edit_uri: blob/main/docs/
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: readthedocs
+  highlightjs: true
+  hljs_languages:
+    - php
+    - bash
+    - ini
+    - json
+    - yaml
+  navigation_depth: 3
+  collapse_navigation: false
+  sticky_navigation: true
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+not_in_nav: |
+  FRAMEWORK_CHECKLIST.md
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Directory Structure: getting-started/structure.md
+      - Configuration (.env): getting-started/configuration.md
+      - Request Lifecycle: getting-started/lifecycle.md
+  - The Basics:
+      - Routing: basics/routing.md
+      - Middleware: basics/middleware.md
+      - Controllers: basics/controllers.md
+      - Requests: basics/requests.md
+      - Views: basics/views.md
+      - Session & Flash: basics/session.md
+      - Validation: basics/validation.md
+      - Helpers: basics/helpers.md
+  - Database:
+      - Getting Started: database/getting-started.md
+      - Query Builder: database/query-builder.md
+      - Record Mapper: database/mapper.md
+      - Models: database/models.md
+      - Model Traits: database/traits.md
+  - Services:
+      - Mail: services/mail.md
+      - Cache: services/cache.md
+      - Files & Uploads: services/files.md
+      - Logging: services/logging.md
+      - AI: services/ai.md
+      - WebSocket: services/websocket.md
+  - Security:
+      - Hashing: security/hashing.md
+      - CSRF & JWT: security/tokens.md
+      - Headers, CORS & Maintenance: security/headers.md
+  - Console (vli):
+      - Built-in Commands: cli/commands.md
+      - Writing Commands: cli/custom-commands.md
+      - PHAR Packaging: cli/phar.md
+  - Advanced:
+      - Error Handling: advanced/errors.md
+      - Deployment: advanced/deployment.md
+      - Utilities: advanced/utilities.md
+  - Upgrade Notes: upgrade-notes.md
+
+validation:
+  links:
+    anchors: warn

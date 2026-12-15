@@ -17,3 +17,7 @@ benchmark_results.json
 .DS_Store
 CLAUDE.md
 .claude/
+
+# MkDocs build output
+/site/
+/.venv-docs/

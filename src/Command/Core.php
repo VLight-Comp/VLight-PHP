@@ -390,11 +390,16 @@ class Core
         };
     }
 
-    public static function list(array $commands)
+    /**
+     * @param \VLight\Application\Command|array $commands Pass the Command object so
+     *        commands registered after `list` itself are shown too.
+     */
+    public static function list($commands)
     {
         return function () use ($commands) {
+            $names = $commands instanceof \VLight\Application\Command ? $commands->list() : (array) $commands;
             echo "Available commands:\n";
-            foreach ($commands as $cmd) {
+            foreach ($names as $cmd) {
                 echo "  - $cmd\n";
             }
         };

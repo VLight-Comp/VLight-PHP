@@ -31,6 +31,30 @@ abstract class BaseMapper implements MapperInterface {
         return $this;
     }
 
+    /** Include soft-deleted rows in the next read. */
+    protected bool $withTrashed = false;
+
+    /**
+     * Include soft-deleted rows in the next find()/all()/where() (only matters with SoftDelete).
+     */
+    public function withTrashed() {
+        $this->withTrashed = true;
+        return $this;
+    }
+
+    /**
+     * SQL that hides soft-deleted rows on a SoftDelete model, or ''.
+     * Resets withTrashed() so it applies to one read only.
+     */
+    protected function liveOnly(bool $hasWhere): string {
+        $hide = $this->useSoftDelete && !$this->withTrashed && $this->hasDeletedAt();
+        $this->withTrashed = false;
+        if (!$hide) {
+            return '';
+        }
+        return ($hasWhere ? ' AND ' : ' WHERE ') . 'deleted_at IS NULL';
+    }
+
     /**
      * Detect whether the table has a deleted_at column.
      */
@@ -70,4 +94,4 @@ abstract class BaseMapper implements MapperInterface {
         $this->hasDeletedAt = false;
         return false;
     }
-}
+}

@@ -18,7 +18,7 @@ class Register
         $cli->registerAlias('-v', 'version')->infoAlias('version');
         $cli->register('server', Server::server())->info('Start the development server');
         $cli->registerAlias('-s', 'server')->infoAlias('server');
-        $cli->register('list', Core::list($cli->list()))->info('List all available commands');
+        $cli->register('list', Core::list($cli))->info('List all available commands');
         $cli->register('add', Add::handle())->info('Add a new component');
         $cli->registerAlias('make', 'add')->infoAlias('add');
         $cli->register('add:controller', Add::controller())->info('Create a new controller');
@@ -33,5 +33,8 @@ class Register
         $cli->register('phar:build', PharTool::buildCommand(), true)->info('Build a PHAR (config-build.json or options)');
         $cli->register('phar:view', PharTool::viewCommand())->info('Show info, files, stub or one file of a PHAR');
         $cli->register('phar:extract', PharTool::extractCommand())->info('Extract a PHAR');
+        $cli->register('doc', Doc::handle(), true)->info('Documentation: doc:run, doc:build');
+        $cli->register('doc:run', Doc::run(), true)->info('Serve the docs locally with live reload (MkDocs)');
+        $cli->register('doc:build', Doc::build(), true)->info('Build the docs as static HTML into site/');
     }
 }

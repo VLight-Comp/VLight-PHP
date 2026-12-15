@@ -3,66 +3,53 @@ namespace VLight\Database\Traits;
 
 /**
  * **Timestamp Trait**
- * 
- * This trait provides functionality to manage created_at and updated_at timestamps for database models.
+ *
+ * Fills created_at / updated_at when you write through the model.
+ * Set `protected $timestamps = false;` on the model to turn it off.
+ *
+ * Example:
+ *   $id = $post->saveWithTimestamps(['title' => 'Hello']);        // insert: both columns
+ *   $post->saveWithTimestamps(['title' => 'Edited'], $id);        // update: updated_at only
  */
 trait Timestamp
 {
     /**
-     * Set the created_at timestamp to the current time.
+     * Return $data with timestamps added.
      *
-     * @return void
+     * @param array $data Row data.
+     * @param bool $creating true for an insert (adds created_at if missing), false for an update.
      */
-    public function setCreatedAt()
+    public function touchTimestamps(array $data = [], bool $creating = true): array
     {
-        if ($this->shouldTimestamp()) {
-            $this->created_at = date('Y-m-d H:i:s');
+        if (!$this->shouldTimestamp()) {
+            return $data;
         }
+
+        $now = date('Y-m-d H:i:s');
+        if ($creating && empty($data['created_at'])) {
+            $data['created_at'] = $now;
+        }
+        $data['updated_at'] = $now;
+        return $data;
     }
 
     /**
-     * Set the updated_at timestamp to the current time.
+     * Insert (no $id) or update (with $id) a row, filling the timestamps.
      *
+     * @param array $data Row data.
+     * @param int|string|null $id Row to update; null inserts a new row.
+     * @return mixed The new ID on insert, the driver result / affected rows on update.
      */
-    public function setUpdatedAt()
+    public function saveWithTimestamps(array $data, $id = null)
     {
-        if ($this->shouldTimestamp()) {
-            $this->updated_at = date('Y-m-d H:i:s');
+        if ($id === null) {
+            return $this->insertRow($this->touchTimestamps($data, true));
         }
+        return $this->updateRow($id, $this->touchTimestamps($data, false));
     }
 
-    /**
-     * Touch the timestamps for created_at and updated_at.
-     *
-     * This method sets created_at if it is not already set, and updates updated_at to the current time.
-     *
-     * @return void
-     */
-    public function touchTimestamps()
+    protected function shouldTimestamp(): bool
     {
-        if ($this->shouldTimestamp()) {
-            $now = date('Y-m-d H:i:s');
-            if (empty($this->created_at)) {
-                $this->created_at = $now;
-            }
-            $this->updated_at = $now;
-        }
-    }
-
-    /**
-     * Save the model with updated timestamps.
-     *
-     * This method updates the created_at and updated_at fields before saving.
-     *
-     */
-    public function saveWithTimestamps()
-    {
-        $this->touchTimestamps();
-        return $this->save();
-    }
-
-    protected function shouldTimestamp()
-    {
-        return property_exists($this, 'timestamps') ? $this->timestamps : true;
+        return property_exists($this, 'timestamps') ? (bool) $this->timestamps : true;
     }
 }

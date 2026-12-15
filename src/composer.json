@@ -1,0 +1,33 @@
+{
+    "name": "vlight/framework",
+    "description": "A PHP framework run with PHP 8.0+ with simple, elegant syntax.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.0",
+        "psr/log": "^3",
+        "datahihi1/tiny-env": ">=1.2.0"
+    },
+    "suggest": {
+        "ext-session": "To using session storage in VLight\\Application\\Session.",
+        "ext-ftp": "Required only when using the FTP storage driver in VLight\\Application\\File.",
+        "ext-sockets": "Required when using WebSocket server in VLight\\Application\\WebSocket.",
+        "ext-openssl": "VLight\\Application\\Mail requires the OpenSSL extension for secure email sending. ",
+        "ext-curl": "Required when using VLight\\Utils\\AI.",
+        "ext-mysql": "Required when using MySQL database driver in VLight\\Database.",
+        "ext-pgsql": "Required when using PostgreSQL database driver in VLight\\Database.",
+        "ext-sqlite3": "Required when using SQLite database driver in VLight\\Database."
+    },
+    "autoload": {
+        "psr-4": {
+            "VLight\\": "./"
+        },
+        "files": [
+            "./Helper/cli.php",
+            "./Helper/functions.php",
+            "./Helper/source.php",
+            "./Helper/TokenGenerator.php",
+            "./Helper/default_pages.php"
+        ]
+    }
+}

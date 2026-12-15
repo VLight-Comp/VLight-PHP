@@ -315,7 +315,9 @@ class Router
                     }
                     $args = $attr->getArguments();
 
-                    $http = strtoupper($args['method'] ?? $args['httpMethod'] ?? 'GET');
+                    // method: 'GET' | 'GET|POST', or methods: ['GET', 'POST']
+                    $verbs = $args['methods'] ?? $args['method'] ?? $args['httpMethod'] ?? 'GET';
+                    $http = strtoupper(is_array($verbs) ? implode('|', $verbs) : (string) $verbs);
                     $path = $args['router'] ?? $args['path'] ?? $args[0] ?? null;
                     $name = $args['name'] ?? null;
                     $isApi = $args['isApi'] ?? $args['api'] ?? false;
